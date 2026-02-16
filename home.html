@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        body { font-family: Arial; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background: #2c3e50; color: white; }
+        .profile-img { border-radius: 50%; width: 100px; margin-bottom: 20px; border: 3px solid white; }
+        .btn-logout { padding: 10px 20px; cursor: pointer; background: #e74c3c; color: white; border: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <img id="user-pic" class="profile-img" src="" alt="Foto Profil">
+    <h1>Selamat Datang, <span id="user-name"></span>!</h1>
+    <p>Email kamu: <span id="user-email"></span></p>
+    <button class="btn-logout" onclick="logout()">Logout</button>
+
+    <script>
+        // Ambil data dari penyimpanan browser (sessionStorage)
+        document.getElementById('user-name').innerText = sessionStorage.getItem('userName');
+        document.getElementById('user-email').innerText = sessionStorage.getItem('userEmail');
+        document.getElementById('user-pic').src = sessionStorage.getItem('userPic');
+
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = "index.html"; // Kembali ke login
+        }
+    </script>
+</body>
+</html>
